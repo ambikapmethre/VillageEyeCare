@@ -1,0 +1,12 @@
+/* Eyebrow / subtitle (reference .subtitle: 17px / 600 / primary) */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--f-body);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--c-orange-800);
+  margin-bottom: 14px;
+}
+.eyebrow--light { color: var(--c-ink); }
+.eyebrow--on-dark { color: var(--c-orange); }

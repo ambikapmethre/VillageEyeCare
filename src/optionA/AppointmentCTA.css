@@ -1,0 +1,17 @@
+.cta { background: var(--c-orange); padding-block: 60px; }
+.cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 28px 40px; }
+.cta__title {
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem) !important;
+  line-height: 1.25 !important;
+  color: #fff !important; /* white on logo orange, as in the reference */
+}
+.cta__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.cta .btn--outline { border: 2px solid #fff; color: #fff; background: transparent; }
+.cta .btn--outline:hover { background: #fff; color: var(--c-orange); }
+
+@media (max-width: 899px) {
+  .cta__inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 479px) {
+  .cta__actions, .cta__actions .btn { width: 100%; }
+}

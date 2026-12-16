@@ -1,0 +1,88 @@
+/* Reference testimonials: primary-colour band fading to a light tint,
+   heading left + arrows right, two white 20px-radius cards per view with a
+   quote mark column, stars under the text, author outside the card. */
+.testimonials {
+  background: linear-gradient(180deg, var(--c-orange) 0%, var(--c-orange-200) 62%, var(--c-orange-50) 100%);
+  color: var(--c-ink);
+}
+.testimonials .section-head { margin-bottom: 44px; }
+.testimonials__all {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
+  font-weight: 700; font-size: .9375rem; color: var(--c-ink);
+  border-bottom: 2px solid currentColor; padding-bottom: 2px;
+}
+.testimonials__all:hover { opacity: .8; }
+/* Heading area sits on the solid logo orange: white text, as in the reference */
+.testimonials .section-head .eyebrow,
+.testimonials .section-head h2,
+.testimonials__all { color: #fff; }
+
+.carousel-nav { display: flex; gap: 10px; flex: none; }
+
+.t-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 26px) / 2);
+  gap: 26px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  overscroll-behavior-x: contain;
+}
+.t-track::-webkit-scrollbar { display: none; }
+.t-track:focus-visible { outline-offset: 6px; }
+
+.t-item { margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
+.t-card {
+  flex: 1;
+  display: flex;
+  gap: 22px;
+  padding: 42px 40px 36px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 16px 40px rgba(88, 89, 91, 0.08);
+}
+.t-card__quote { flex: none; color: var(--c-orange); margin-top: 4px; }
+.t-card__body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.t-card__text { margin: 0; }
+.t-card__text p { margin: 0 !important; font-size: 1.0625rem; line-height: 1.85; color: var(--c-body); }
+.t-card__text.is-clamped p {
+  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+}
+.t-card__more {
+  align-self: flex-start;
+  margin-top: 8px; padding: 4px 0;
+  border: 0; background: none;
+  font-size: .875rem; font-weight: 700; color: var(--c-orange-800);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.t-card__stars { display: flex; gap: 3px; margin-top: auto; padding-top: 22px; color: var(--c-star); }
+
+.t-author { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.t-author__avatar {
+  display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
+  background: var(--c-dark); color: #fff;
+  font-family: var(--f-heading); font-weight: 700; font-size: 1.25rem;
+}
+.t-author__name { font-weight: 700; color: var(--c-ink); }
+
+/* Dots (shared) */
+.dots { display: flex; justify-content: center; gap: 4px; margin-top: 34px; }
+.dots__dot {
+  width: 24px; height: 24px; padding: 0; border: 0; background: none; position: relative;
+}
+.dots__dot::after {
+  content: ''; position: absolute; inset: 8px; border-radius: 50%;
+  background: rgba(88, 89, 91, .25); transition: background-color .3s, transform .3s;
+}
+.dots__dot.is-active::after { background: var(--c-dark); transform: scale(1.15); }
+.dots--dark .dots__dot::after { background: rgba(255,255,255,.3); }
+.dots--dark .dots__dot.is-active::after { background: var(--c-orange); }
+
+@media (max-width: 899px) {
+  .t-track { grid-auto-columns: 100%; gap: 16px; align-items: start; }
+  .t-card { padding: 30px 24px 28px; gap: 16px; }
+  .t-card__quote { width: 26px; }
+  .t-card__text p { font-size: 1rem; }
+}

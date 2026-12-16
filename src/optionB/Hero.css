@@ -1,0 +1,28 @@
+/* Shared by the Option B heroes */
+/* the header floats on the picture until the page scrolls */
+.vce:has(.hero-bare) .site-header:not(.is-scrolled) .header-inner { background: transparent; box-shadow: none; padding-inline: 0; margin-top: 18px; }
+.vce:has(.hero-bare) .header-inner { transition: margin .4s var(--ease), box-shadow .4s var(--ease), background-color .4s var(--ease), padding .4s var(--ease); }
+/* header button: same as the button in the hero (grey pill, round orange arrow) */
+.vce:has(.hero-bare) .header-cta { gap: 16px; min-height: 50px; padding: 5px 5px 5px 22px; border: 0; border-radius: 40px; background: var(--c-grey); color: #fff; font-weight: 600; }
+.vce:has(.hero-bare) .header-cta i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c-orange); transition: background-color .35s var(--ease), color .35s var(--ease); }
+.vce:has(.hero-bare) .header-cta:hover { background: var(--c-orange); }
+.vce:has(.hero-bare) .header-cta:hover i { background: #fff; color: var(--c-orange); }
+
+@media (max-width: 767px) {
+  .vce:has(.hero-bare) .site-header:not(.is-scrolled) .header-inner { margin-top: 0; padding-inline: 20px; }
+}
+
+/* ---------- review switch: new hero / previous hero ---------- */
+.hero-swap {
+  position: fixed; left: 274px; bottom: 110px; z-index: 96; display: flex; gap: 4px; padding: 4px; border-radius: 40px;
+  background: #fff; border: 1px solid rgba(88, 89, 91, .16); box-shadow: 0 14px 40px -10px rgba(88, 89, 91, .5);
+}
+.hero-swap button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 40px; background: transparent; color: var(--c-grey); font-size: .8125rem; font-weight: 700; white-space: nowrap; }
+.hero-swap button:hover { background: var(--c-orange-100); }
+.hero-swap button[aria-pressed="true"] { background: var(--c-grey); color: #fff; }
+@media (max-width: 767px) { .hero-swap button { padding: 0 13px; } .hero-swap { position: relative; left: auto; bottom: auto; z-index: 1; width: max-content; margin: 16px auto 0; } }
+
+/* "Call or Text" with icons, under the phone number in every hero */
+.vce .call-text { display: flex; align-items: center; gap: 7px; margin-top: 5px; white-space: nowrap; }
+.vce .call-text a { display: inline-flex; align-items: center; gap: 5px; min-height: 26px; }
+.vce .call-text svg { flex: none; color: var(--c-orange); stroke-width: 2.25; }

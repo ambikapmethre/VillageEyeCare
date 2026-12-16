@@ -1,0 +1,26 @@
+.cta {
+  --edge: clamp(24px, 2.8vw, 48px);
+  position: relative; isolation: isolate; overflow: hidden; background: var(--c-orange);
+  display: grid; grid-template-columns: minmax(0, 1fr) min(57vw, 980px); align-items: center; gap: clamp(28px, 3vw, 64px);
+  padding: var(--edge) var(--edge) var(--edge) max(var(--gutter), calc(50vw - 640px));
+}
+.cta__mark { position: absolute; z-index: -1; left: -9%; bottom: -36%; width: 56vw; color: #fff; opacity: .1; transform: rotate(-8deg); }
+.vce .cta__title { margin: 0; color: #fff; font-size: clamp(2.125rem, 3.35vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+.cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 26px; margin-top: clamp(24px, 2.6vw, 38px); }
+.cta__btn { background: #fff; color: var(--c-grey); }
+.cta__btn i { color: #fff; }
+.cta__btn:hover { background: var(--c-grey); color: #fff; }
+.cta__btn:hover i { background: var(--c-orange); color: #fff; }
+.vce .cta__call, .vce .cta__call a, .vce .cta__call a:hover, .vce .cta__call svg { color: #fff; }
+.vce .cta__call { font-weight: 600; }
+.vce .cta__call span a { text-decoration-color: #fff; }
+.cta__photo { overflow: hidden; border: 8px solid #fff; border-radius: 32px; }
+.cta__photo img { display: block; width: 100%; height: auto; border-radius: 24px; }
+
+@media (max-width: 999px) {
+  .cta { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 52px var(--gutter) var(--gutter); }
+  .cta__mark { left: -30%; bottom: auto; top: -20px; width: 130vw; }
+  .vce .cta__title { font-size: clamp(1.9rem, 8.4vw, 3.25rem); }
+  .cta__photo { border-width: 5px; border-radius: 22px; }
+  .cta__photo img { border-radius: 17px; }
+}

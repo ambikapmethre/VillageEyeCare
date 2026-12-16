@@ -1,0 +1,18 @@
+.opt-switch {
+  position: fixed; left: 24px; bottom: 104px; z-index: 96; /* clear of the hero locations row */
+  display: flex; gap: 4px; padding: 5px; border-radius: 40px;
+  background: #fff; border: 1px solid rgba(88, 89, 91, .16);
+  box-shadow: 0 14px 40px -10px rgba(88, 89, 91, .5);
+}
+.opt-switch button {
+  min-height: 44px; padding: 0 24px; border: 0; border-radius: 40px; background: transparent;
+  color: var(--c-grey); font-size: .9375rem; font-weight: 700; white-space: pre;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.opt-switch button:hover { background: var(--c-orange-100); }
+.opt-switch button[aria-pressed="true"] { background: var(--c-orange); color: #fff; }
+@media (max-width: 767px) { /* above the Call / Appointment bar */
+  .opt-switch { left: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); padding: 4px; }
+  .opt-switch button { min-height: 40px; min-width: 40px; padding: 0; font-size: .875rem; }
+  .opt-switch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* just A / B */
+}

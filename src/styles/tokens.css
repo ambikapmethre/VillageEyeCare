@@ -1,0 +1,56 @@
+/*
+ * Village Eyecare design tokens.
+ * CLIENT RULE: only the two logo colours (plus white) are used site-wide:
+ *   Logo orange  #F38B20  ("VILLAGE")
+ *   Logo grey    #58595B  ("EYECARE")
+ * Note (client's choice): white or grey text on the orange is below the
+ * WCAG AA 4.5:1 contrast ratio (2.5:1 / 2.9:1).
+ * Layout and type scale follow the Optilux reference (Urbanist / Inter,
+ * 64/48/28/20px headings, 20px radii, 30px pill buttons, 100px sections).
+ */
+.vce {
+  /* --- brand: ONLY the two logo colours (+ white). Every former shade now
+     points at one of them; the light tints are the logo orange at low
+     opacity, the borders the logo grey at low opacity. --- */
+  --c-orange: #f38b20;          /* logo orange */
+  --c-grey: #58595b;            /* logo grey */
+  --c-white: #ffffff;
+
+  --c-orange-500: var(--c-orange);
+  --c-orange-600: var(--c-orange);
+  --c-orange-700: var(--c-orange);
+  --c-orange-800: var(--c-orange);
+  --c-orange-50: rgba(243, 139, 32, 0.05);
+  --c-orange-100: rgba(243, 139, 32, 0.12);
+  --c-orange-200: rgba(243, 139, 32, 0.25);
+
+  --c-ink: var(--c-grey);
+  --c-body: var(--c-grey);
+  --c-muted: var(--c-grey);
+  --c-line: rgba(88, 89, 91, 0.18);
+  --c-dark: var(--c-grey);
+  --c-dark-2: var(--c-grey);
+  --c-star: var(--c-orange);
+
+  /* --- type --- */
+  --f-heading: 'Urbanist Variable', 'Urbanist', Helvetica, Arial, sans-serif;
+  --f-body: 'Inter Variable', 'Inter', Helvetica, Arial, sans-serif;
+  --fs-h1: clamp(2.6rem, 1.6rem + 3.6vw, 4rem);         /* 64px @ desktop */
+  --fs-h2: clamp(2rem, 1.35rem + 2.2vw, 3rem);           /* 48px */
+  --fs-h3: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);       /* 28px */
+  --fs-h4: 1.25rem;                                      /* 20px */
+  --fs-body: 1rem;
+  --lh-body: 1.85;
+
+  /* --- layout --- */
+  --container: 1320px;          /* 1280 content + 2×20 gutter */
+  --gutter: 20px;
+  --section-y: clamp(64px, 5vw + 32px, 100px);
+  --radius: 20px;
+  --radius-sm: 10px;
+  --radius-pill: 30px;
+  --header-h: 80px;
+  --shadow-soft: 0 10px 40px rgba(88, 89, 91, 0.08);
+  --shadow-card: 0 20px 50px rgba(88, 89, 91, 0.12);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

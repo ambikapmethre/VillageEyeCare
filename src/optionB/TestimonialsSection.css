@@ -1,0 +1,68 @@
+/* Orange band, three white cards in view; the whole section fits in one screen */
+.testimonials { background: var(--c-orange); color: var(--c-ink); padding-block: clamp(44px, 7svh, 84px); }
+.testimonials .section-head { flex-direction: row; align-items: center; margin-bottom: clamp(22px, 3.6svh, 36px); }
+.vce .testimonials h2 { font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; color: #fff; }
+.testimonials__side { display: flex; align-items: center; gap: 28px; }
+.testimonials__all {
+  display: inline-flex; align-items: center; gap: 6px; padding-bottom: 2px; border-bottom: 2px solid currentColor;
+  color: #fff; font-size: .9375rem; font-weight: 700; white-space: nowrap;
+}
+.testimonials__all:hover { opacity: .8; }
+.carousel-nav { display: flex; gap: 10px; flex: none; }
+
+.t-track {
+  --per: 3; --gap: 22px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--gap) * (var(--per) - 1)) / var(--per)); gap: var(--gap);
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.t-track::-webkit-scrollbar { display: none; }
+.t-track:focus-visible { outline-offset: 6px; }
+
+.t-item { margin: 0; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
+.t-card { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 28px 28px 22px; background: #fff; border-radius: var(--radius); }
+.t-card__quote { flex: none; width: 28px; height: 23px; color: var(--c-orange); }
+.t-card__body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.t-card__text { --lines: 5; margin: 0; }
+.t-card__text p { margin: 0 !important; font-family: var(--f-heading); font-size: 1.125rem; font-weight: 500; line-height: 1.5; color: var(--c-body); }
+.t-card__text.is-clamped p { display: -webkit-box; -webkit-line-clamp: var(--lines); -webkit-box-orient: vertical; overflow: hidden; }
+/* Read more: the full review scrolls inside the card, so the section keeps its height */
+.t-card__text.is-open { max-height: calc(var(--lines) * 1.5 * 1.125rem); padding-right: 10px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--c-orange) var(--c-orange-100);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 2.2rem), transparent); mask-image: linear-gradient(#000 calc(100% - 2.2rem), transparent); /* fade = there is more */
+}
+.t-card__text.is-open p { padding-bottom: 2.2rem; }
+.t-card__more {
+  align-self: flex-start; min-height: 32px; margin-top: 4px; padding: 4px 0; border: 0; background: none;
+  font-size: .875rem; font-weight: 700; color: var(--c-orange-800); text-decoration: underline; text-underline-offset: 3px;
+}
+.t-card__stars { display: flex; gap: 2px; margin-left: auto; color: var(--c-star); }
+
+.t-author { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--c-line); }
+.t-author__avatar {
+  display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--c-dark); color: #fff; font-family: var(--f-heading); font-weight: 700; font-size: 1.125rem;
+}
+.t-author__name { font-weight: 700; color: var(--c-ink); }
+
+/* Dots (shared) */
+.dots { display: flex; justify-content: center; gap: 4px; margin-top: 20px; }
+.dots__dot {
+  width: 24px; height: 24px; padding: 0; border: 0; background: none; position: relative;
+}
+.dots__dot::after {
+  content: ''; position: absolute; inset: 8px; border-radius: 50%;
+  background: rgba(88, 89, 91, .25); transition: background-color .3s, transform .3s;
+}
+.dots__dot.is-active::after { background: var(--c-dark); transform: scale(1.15); }
+.testimonials .dots__dot::after { background: rgba(255, 255, 255, .5); }
+.testimonials .dots__dot.is-active::after { background: #fff; }
+.dots--dark .dots__dot::after { background: rgba(255,255,255,.3); }
+.dots--dark .dots__dot.is-active::after { background: var(--c-orange); }
+
+@media (max-width: 1099px) { .t-track { --per: 2; } }
+@media (max-width: 699px) {
+  .testimonials { padding-block: 40px; }
+  .t-track { --per: 1; --gap: 16px; }
+  .testimonials .section-head { flex-wrap: wrap; gap: 14px; }
+  .testimonials__side { width: 100%; justify-content: space-between; }
+  .t-card { padding: 24px 22px 20px; }
+}
