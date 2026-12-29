@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, CalendarCheck, Clock, MapPin, Navigation, Phone } from 'lucide-react';
+import { Fragment, useEffect, useState } from 'react';
+import { ArrowRight, ArrowUpRight, MapPin, Navigation, Phone } from 'lucide-react';
 import GlassesMark from './GlassesMark.jsx';
 import { comingSoon, links, locations } from '../data/content.js';
 
@@ -12,62 +12,67 @@ const ITEMS = [
   { ...comingSoon, key: comingSoon.name, soon: true },
 ];
 
-function LocationCard({ loc }) {
+/* Monday…Friday with the same times become one line: "Monday – Friday  9am – 6pm" */
+const groupHours = (hours) =>
+  hours.reduce((rows, [day, time]) => {
+    const last = rows[rows.length - 1];
+    if (last && last.time === time) last.days.push(day);
+    else rows.push({ time, days: [day] });
+    return rows;
+  }, []);
+
+function LocationPhoto({ loc, ...rest }) {
+  if (loc.soon) {
+    /* no shop photo yet: the practice's glasses on orange */
+    return <div className="lphoto lphoto--soon" {...rest} aria-hidden="true"><GlassesMark /></div>;
+  }
+  return (
+    <img
+      className="lphoto" src={loc.photo.src} alt={`Village Eyecare ${loc.name} storefront`}
+      style={{ objectPosition: loc.photo.pos }} loading="lazy" decoding="async" {...rest}
+    />
+  );
+}
+
+function LocationInfo({ loc }) {
   if (loc.soon) {
     return (
-      <div className="lcard lcard--soon">
-        {/* no shop photo yet: the practice's glasses on orange */}
-        <div className="lcard__photo lcard__photo--soon" aria-hidden="true"><GlassesMark /></div>
-        <div className="lcard__body">
-          <span className="lcard__badge">{loc.status}</span>
-          <h3 className="lcard__name">{loc.name}</h3>
-          <p className="lcard__soon-text">{loc.text}</p>
-          <div className="lcard__actions">
-            <a className="btn btn--primary" href={links.appointment} target="_blank" rel="noopener">
-              <CalendarCheck size={18} aria-hidden="true" /> Make an Appointment
-            </a>
-          </div>
+      <div className="linfo">
+        <div className="linfo__top">
+          <h3 className="linfo__name">{loc.name}</h3>
+          <span className="linfo__badge">{loc.status}</span>
+        </div>
+        <div className="linfo__foot">
+          <p className="linfo__soon">{loc.text}</p>
+          <a className="btn btn--primary" href={links.appointment} target="_blank" rel="noopener">Make an Appointment</a>
         </div>
       </div>
     );
   }
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
   return (
-    <div className="lcard">
-      <img className="lcard__photo" src={loc.photo.src} alt={`Village Eyecare ${loc.name} storefront`} style={{ objectPosition: loc.photo.pos }} decoding="async" />
-      <div className="lcard__body">
-        <h3 className="lcard__name">
-          <a href={loc.href} title={loc.title}>{loc.name}</a>
-        </h3>
-        <address className="lcard__addr"><MapPin size={17} aria-hidden="true" />{loc.street}, {loc.city}</address>
-
-        <div className="lcard__grid">
-          <div className="lcard__block">
-            <span className="lcard__label"><Phone size={15} aria-hidden="true" /> Phone</span>
-            <a href={loc.tel} className="lcard__phone">{loc.phone}</a>
-            <div className="lcard__actions">
-              <a className="btn btn--primary" href={links.appointment} target="_blank" rel="noopener">
-                <CalendarCheck size={18} aria-hidden="true" /> Make an Appointment
-              </a>
-              <a className="lcard__dir" href={mapsUrl(loc)} target="_blank" rel="noopener">
-                <Navigation size={15} aria-hidden="true" /> Directions
-              </a>
-              <a className="lcard__more" href={loc.href} aria-label={`${loc.name} location details`}>
-                <ArrowUpRight size={20} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-          <div className="lcard__block">
-            <span className="lcard__label"><Clock size={15} aria-hidden="true" /> Hours</span>
-            <ul className="lcard__hours">
-              {loc.hours.map(([day, time]) => (
-                <li key={day} className={day === today ? 'is-today' : undefined}>
-                  <span>{day}</span>
-                  <span className={time === 'Closed' ? 'is-closed' : undefined}>{time}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <div className="linfo">
+      <div className="linfo__top">
+        <div>
+          <h3 className="linfo__name"><a href={loc.href} title={loc.title}>{loc.name}</a></h3>
+          <address className="linfo__addr">{loc.street}, {loc.city}</address>
+        </div>
+        <ul className="linfo__hours" aria-label="Hours">
+          {groupHours(loc.hours).map(({ days, time }) => (
+            <li key={days[0]} className={days.includes(today) ? 'is-today' : undefined}>
+              <span>{days.length > 1 ? `${days[0]} – ${days[days.length - 1]}` : days[0]}</span>
+              <span>{time}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="linfo__foot">
+        <a href={loc.tel} className="linfo__phone"><Phone size={20} aria-hidden="true" />{loc.phone}</a>
+        <div className="linfo__actions">
+          <a className="linfo__dir" href={mapsUrl(loc)} target="_blank" rel="noopener">
+            <Navigation size={15} aria-hidden="true" /> Directions
+          </a>
+          <a className="btn btn--primary" href={links.appointment} target="_blank" rel="noopener">Make an Appointment</a>
         </div>
       </div>
     </div>
@@ -82,17 +87,6 @@ export default function LocationsSection() {
     window.addEventListener('vce:location', onPick);
     return () => window.removeEventListener('vce:location', onPick);
   }, []);
-  /* fetch all shop photos when the section comes near, so they change without a gap */
-  const root = useRef(null);
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      locations.forEach((l) => { new Image().src = l.photo.src; });
-      io.disconnect();
-    }, { rootMargin: '600px' });
-    io.observe(root.current);
-    return () => io.disconnect();
-  }, []);
   const current = ITEMS[active];
 
   const onKey = (e) => {
@@ -105,7 +99,7 @@ export default function LocationsSection() {
   };
 
   return (
-    <section ref={root} className="section locations" aria-labelledby="locations-title" id="locations">
+    <section className="section locations" aria-labelledby="locations-title" id="locations">
       <GlassesMark className="locations__mark" />
       <div className="container locations__inner">
         <div className="locations__head">
@@ -139,7 +133,8 @@ export default function LocationsSection() {
               {/* phones / tablets: the card opens under its own item */}
               {i === active && (
                 <div className="locs__inline" key={`inline-${l.key}`}>
-                  <div className="locs__swap"><LocationCard loc={l} /></div>
+                  <LocationPhoto loc={l} />
+                  <LocationInfo loc={l} />
                 </div>
               )}
               </Fragment>
@@ -151,9 +146,11 @@ export default function LocationsSection() {
             className="locs__panel reveal"
             style={{ '--d': '.12s' }}
           >
-            <div key={current.key} className="locs__swap">
-              <LocationCard loc={current} />
+            {/* all photos stay stacked, so hovering the list cross-fades them without a gap */}
+            <div className="locs__photos">
+              {ITEMS.map((l, i) => <LocationPhoto key={l.key} loc={l} data-on={i === active} aria-hidden={i !== active} />)}
             </div>
+            <LocationInfo key={current.key} loc={current} />
           </div>
         </div>
       </div>

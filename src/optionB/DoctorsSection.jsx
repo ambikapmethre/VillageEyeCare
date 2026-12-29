@@ -47,8 +47,11 @@ export default function DoctorsSection() {
     <section className="section doctors" aria-labelledby="doctors-title">
       <div className="container">
         <div className="doctors__head">
-          <h2 id="doctors-title" className="reveal">Our Doctors</h2>
-          <p className="reveal" style={{ '--d': '.08s' }}>Experienced optometrists who care about your well-being</p>
+          <div>
+            <p className="doctors__eyebrow reveal">Our Doctors</p>
+            <h2 id="doctors-title" className="reveal">Experienced. Compassionate. Focused on You.</h2>
+          </div>
+          <p className="reveal" style={{ '--d': '.08s' }}>A team of highly trained optometrists providing comprehensive, medical, and specialty eye care for you and your family.</p>
         </div>
 
         <div className="doctors__viewport reveal" style={{ '--d': '.12s' }} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>

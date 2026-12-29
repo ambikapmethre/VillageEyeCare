@@ -29,185 +29,68 @@ export const contact = {
   email: 'info@villageeyecare.com',
 };
 
-/* ---------- Navigation (every destination from the live header) ---------- */
+/* ---------- Navigation: the six menus from the client's homepage document
+   (Website Homepage changes, Dec 2026). Every link goes to a page that exists on
+   the live site; items from the document with no live page yet are left out
+   (IPL, RF, Demodex, Ocular Aesthetics, LUMA Eyewear, Request Records,
+   Payment Options). ---------- */
+const L = (label, path, external) => ({ label, href: external ? path : `${SITE}${path}`, ...(external ? { external: true } : {}) });
 export const mainNav = [
   {
-    label: 'About',
+    label: 'About Us',
     href: `${SITE}/about-us/`,
-    children: [
-      { label: 'Our Doctors', href: `${SITE}/about-us/our-doctors/` },
-      { label: 'Our Team', href: `${SITE}/about-us/our-team/` },
-      { label: 'Our Story', href: `${SITE}/optometrist-chicago/#ourstory` },
-      { label: 'Insurance Information', href: `${SITE}/resources/vision-insurance/` },
-      { label: 'Testimonials', href: `${SITE}/testimonials/` },
-      { label: 'Career', href: `${SITE}/jobs` },
-    ],
-  },
-  {
-    label: 'Products',
-    href: `${SITE}/eyewear/`,
-    mega: true,
+    card: { title: 'About Village Eyecare', image: '/images/about/dr-sood-dr-sarai-2026.webp', pos: '50% 30%' },
     groups: [
-      {
-        label: 'Designer Eyeglasses',
-        href: `${SITE}/eyewear/designer-eyewear/`,
-        children: [
-          { label: 'Village Eyewear', href: `${SITE}/eyewear/designer-eyewear/village-eyewear/` },
-          { label: 'Barton Perreira', href: `${SITE}/eyewear/designer-eyewear/barton-perreira-eyewear/` },
-          { label: 'Blackfin', href: `${SITE}/eyewear/designer-eyewear/blackfin-eyewear/` },
-          { label: 'Etnia Barcelona', href: `${SITE}/eyewear/designer-eyewear/etnia-barcelona-eyewear/` },
-          { label: 'Fendi', href: `${SITE}/eyewear/designer-eyewear/fendi-eyewear/` },
-          { label: 'Gucci', href: `${SITE}/eyewear/designer-eyewear/gucci-eyewear/` },
-          { label: 'iGreen', href: `${SITE}/eyewear/designer-eyewear/igreen-eyewear/` },
-          { label: 'l.a.Eyeworks', href: `${SITE}/eyewear/designer-eyewear/l-a-eyeworks/` },
-          { label: 'Lafont', href: `${SITE}/eyewear/designer-eyewear/lafont-eyewear/` },
-          { label: 'Prada', href: `${SITE}/eyewear/designer-eyewear/prada-eyewear/` },
-          { label: 'Prodesign Denmark', href: `${SITE}/eyewear/designer-eyewear/prodesign-denmark-eyewear/` },
-          { label: 'Ray-Ban', href: `${SITE}/eyewear/designer-eyewear/ray-ban-eyewear/` },
-          { label: 'Silhouette', href: `${SITE}/eyewear/designer-eyewear/silhouette/` },
-          { label: 'Tom Ford', href: `${SITE}/eyewear/designer-eyewear/tom-ford-eyewear/` },
-        ],
-      },
-      {
-        label: 'Designer Sunglasses',
-        href: `${SITE}/eyewear/designer-sunglasses/`,
-        children: [
-          { label: 'Village Eyewear', href: `${SITE}/eyewear/designer-eyewear/village-eyewear/` },
-          { label: 'Tom Ford', href: `${SITE}/eyewear/designer-eyewear/tom-ford-eyewear/` },
-          { label: 'Prada', href: `${SITE}/eyewear/designer-eyewear/prada-eyewear/` },
-          { label: 'Gucci', href: `${SITE}/eyewear/designer-eyewear/gucci-eyewear/` },
-          { label: 'Fendi', href: `${SITE}/eyewear/designer-eyewear/fendi-eyewear/` },
-          { label: 'Lafont', href: `${SITE}/eyewear/designer-eyewear/lafont-eyewear/` },
-          { label: 'Maui Jim', href: `${SITE}/eyewear/designer-sunglasses/maui-jim-sunglasses/` },
-          { label: 'Ray-Ban', href: `${SITE}/eyewear/designer-eyewear/ray-ban-eyewear/` },
-          { label: 'Rec Specs', href: `${SITE}/eyewear/designer-sunglasses/rec-specs-protective-eyewear/` },
-        ],
-      },
-      {
-        label: 'Ophthalmic Lenses',
-        href: `${SITE}/eyewear/eyeglasses-chicago/`,
-        children: [
-          { label: 'Digital Lenses', href: `${SITE}/eyewear/eyeglasses-chicago/digital-lenses/` },
-          { label: 'Hi Index Lenses', href: `${SITE}/eyewear/eyeglasses-chicago/hi-index-lenses/` },
-          { label: 'Progressive Lenses', href: `${SITE}/eyewear/eyeglasses-chicago/progressive-lenses/` },
-          { label: 'Computer Lenses', href: `${SITE}/eyewear/eyeglasses-chicago/computer-lenses/` },
-          { label: 'Anti-reflective Lenses', href: `${SITE}/eyewear/eyeglasses-chicago/anti-reflective-lenses/` },
-          { label: 'Polarized Lenses', href: `${SITE}/eyewear/eyeglasses-chicago/polarized-lenses/` },
-          { label: 'Photochromic Lenses', href: `${SITE}/eyewear/eyeglasses-chicago/photochromic-lenses/` },
-          { label: 'Blue Protect Lenses', href: `${SITE}/eyewear/eyeglasses-chicago/blue-protect-lenses/` },
-          { label: 'Driving Lenses', href: `${SITE}/eyewear/eyeglasses-chicago/driving-lenses/` },
-        ],
-      },
-      {
-        label: 'Contact Lenses',
-        href: `${SITE}/eyewear/contact-lenses-chicago/`,
-        children: [
-          { label: 'Acuvue', href: `${SITE}/eyewear/contact-lenses-chicago/` },
-          { label: 'Alcon', href: `${SITE}/eyewear/contact-lenses-chicago/` },
-          { label: 'Bausch & Lomb', href: `${SITE}/eyewear/contact-lenses-chicago/` },
-          { label: 'Cooper Vision', href: `${SITE}/eyewear/contact-lenses-chicago/` },
-          { label: 'Order Contacts', href: 'https://villageeyecare.lensferry.com/login/', external: true },
-        ],
-      },
-      {
-        label: 'Kids Eyeglasses',
-        href: `${SITE}/eyewear/kids-eyeglasses/`,
-        children: [
-          { label: 'Mira Flex', href: `${SITE}/eyewear/kids-eyeglasses/mira-flex/` },
-          { label: 'Ray-Ban Junior', href: `${SITE}/eyewear/kids-eyeglasses/ray-ban-junior/` },
-        ],
-      },
-      {
-        label: 'Scleral Lenses',
-        href: `${SITE}/scleral-lenses/`,
-        children: [],
-      },
-      {
-        label: 'Our Collection',
-        href: 'https://shop.villageeyecare.net/',
-        external: true,
-        children: [],
-      },
+      { title: 'Our Practice', links: [L('Our Story', '/optometrist-chicago/#ourstory'), L('Why Village Eyecare', '/about-us/'), L('Technology & Innovation', '/eye-care/eye-tech/'), L('Testimonials', '/testimonials/')] },
+      { title: 'Meet Our Team', links: [L('Our Optometrists', '/about-us/our-doctors/'), L('Our Team', '/about-us/our-team/')] },
+      { title: 'Careers', links: [L('Join Our Team', '/jobs')] },
+      { title: 'News & Updates', links: [L('Practice News', '/news/'), L('Blog', '/blog/'), L('Photo Gallery', '/news/photo-gallery/'), L('Community Involvement', '/news/organizations-partners/')] },
     ],
   },
   {
-    label: 'Services',
+    label: 'Eye Care',
     href: `${SITE}/eye-care/`,
-    columns: 2,
-    children: [
-      { label: 'Keratoconus Treatment', href: `${SITE}/eye-care/keratoconus/` },
-      { label: 'Scleral Lenses', href: `${SITE}/scleral-lenses/` },
-      { label: 'Same Day Glasses', href: `${SITE}/same-day-glasses/` },
-      { label: 'Orthokeratology', href: `${SITE}/orthokeratology/` },
-      { label: 'Myopia Control', href: `${SITE}/myopia-control/` },
-      { label: 'Eye Examinations', href: `${SITE}/eye-care/eye-examinations/` },
-      { label: 'Pediatric Eye Exams', href: `${SITE}/eye-care/pediatric-eye-exams/` },
-      { label: 'Advanced Diagnostic Testing', href: `${SITE}/eye-care/eye-tech/` },
-      { label: 'Contact Lens Fitting', href: `${SITE}/eye-care/contact-lens-fittings/` },
-      { label: 'Dry Eye Treatment', href: `${SITE}/eye-care/dry-eye-treatment/` },
-      { label: 'Laser Vision Correction', href: `${SITE}/eye-care/laser-vision-correction/` },
-      { label: 'Urgent Eye Care', href: `${SITE}/eye-care/urgent-eye-care/` },
-      { label: 'FAQs', href: `${SITE}/resources/faqs/` },
-      { label: 'Privacy Policy', href: `${SITE}/resources/privacy-policy/` },
+    card: { title: 'Comprehensive Eye Care', image: '/images/features/advanced-testing-room.webp', pos: '50% 50%' },
+    groups: [
+      { title: 'Routine & Medical Care', links: [L('Comprehensive Eye Exams', '/eye-care/eye-examinations/'), L('Pediatric Eye Care', '/eye-care/pediatric-eye-exams/'), L('Diabetic Eye Care', '/patient-education/diabetic-retinopathy/'), L('Urgent Eye Care', '/eye-care/urgent-eye-care/'), L('Laser Vision Correction', '/eye-care/laser-vision-correction/')] },
+      { title: 'Eye Conditions', links: [L('Glaucoma', '/patient-education/glaucoma/'), L('Cataracts', '/patient-education/cataracts/'), L('Macular Degeneration', '/patient-education/macular-degeneration/'), L('Dry Eye', '/patient-education/dry-eye-syndrome/'), { ...L('Eye Conditions A–Z', '/patient-education/'), more: true }] },
+      { title: 'Diagnostic Testing', links: [L('OCT (Retinal Imaging)', '/eye-care/eye-tech/'), L('Visual Field Testing', '/eye-care/eye-tech/'), L('Corneal Topography', '/eye-care/eye-tech/'), L('Retinal Camera', '/eye-care/eye-tech/'), { ...L('All Diagnostic Services', '/eye-care/eye-tech/'), more: true }] },
     ],
   },
   {
-    label: 'Eye Conditions',
-    href: `${SITE}/patient-education/`,
-    columns: 3,
-    children: [
-      { label: 'Myopia (nearsighted)', href: `${SITE}/patient-education/myopia/` },
-      { label: 'Keratoconus', href: `${SITE}/patient-education/keratoconus/` },
-      { label: 'Hyperopia (farsighted)', href: `${SITE}/patient-education/hyperopia/` },
-      { label: 'Presbyopia', href: `${SITE}/patient-education/presbyopia/` },
-      { label: 'Astigmatism', href: `${SITE}/patient-education/astigmatism/` },
-      { label: 'Amblyopia (Lazy Eye)', href: `${SITE}/patient-education/amblyopia/` },
-      { label: 'Strabismus (Cross Eye)', href: `${SITE}/patient-education/strabismus/` },
-      { label: 'Dry Eye Syndrome', href: `${SITE}/patient-education/dry-eye-syndrome/` },
-      { label: 'Ocular Allergies', href: `${SITE}/patient-education/ocular-allergies/` },
-      { label: 'Conjunctivitis (Pink Eye)', href: `${SITE}/patient-education/conjunctivitis/` },
-      { label: 'Corneal Abrasion', href: `${SITE}/patient-education/corneal-abrasion/` },
-      { label: 'Corneal Ulcer', href: `${SITE}/patient-education/corneal-ulcer/` },
-      { label: 'Cataracts', href: `${SITE}/patient-education/cataracts/` },
-      { label: 'Glaucoma', href: `${SITE}/patient-education/glaucoma/` },
-      { label: 'Macular Degeneration', href: `${SITE}/patient-education/macular-degeneration/` },
-      { label: 'Diabetic Retinopathy', href: `${SITE}/patient-education/diabetic-retinopathy/` },
-      { label: 'Retinal Detachment', href: `${SITE}/patient-education/retinal-detachment/` },
-      { label: 'Pinguecula/Pterygium', href: `${SITE}/patient-education/pinguecula-pterygium/` },
-      { label: 'Blepharitis', href: `${SITE}/patient-education/blepharitis/` },
-      { label: 'Lipiflow Thermal Pulsation', href: `${SITE}/patient-education/lipiflow-thermal-pulsation/` },
-      { label: 'Meibomian Gland Dysfunction', href: `${SITE}/patient-education/meibomian-gland-dysfunction/` },
+    label: 'Specialty Clinics',
+    href: `${SITE}/eye-care/`,
+    card: { title: 'Specialty Clinics', image: '/images/features/keratoconus-exam.webp', pos: '50% 40%' },
+    groups: [
+      { title: 'Dry Eye & Ocular Surface', links: [L('Dry Eye Treatment', '/eye-care/dry-eye-treatment/'), L('Meibomian Gland Dysfunction', '/patient-education/meibomian-gland-dysfunction/'), L('LipiFlow Thermal Pulsation', '/patient-education/lipiflow-thermal-pulsation/'), L('Blepharitis', '/patient-education/blepharitis/')] },
+      { title: 'Advanced Vision Care', links: [L('Keratoconus Care', '/eye-care/keratoconus/'), L('Scleral Lenses', '/scleral-lenses/'), L('Specialty Contact Lenses', '/eye-care/contact-lens-fittings/'), L('Myopia Management', '/myopia-control/'), L('Orthokeratology', '/orthokeratology/')] },
     ],
   },
   {
-    label: 'News',
-    href: `${SITE}/news/`,
-    children: [
-      { label: 'Blog', href: `${SITE}/blog/` },
-      { label: 'Photo Gallery', href: `${SITE}/news/photo-gallery/` },
-      { label: 'Community Involvement', href: `${SITE}/news/organizations-partners/` },
-      { label: 'Vision Walk 2026', href: `${SITE}/vision-walk-2026/` },
+    label: 'Eyewear & Contacts',
+    href: `${SITE}/eyewear/`,
+    card: { title: 'Eyewear & Contacts', image: '/images/features/designer-sunglasses.webp', pos: '50% 50%' },
+    groups: [
+      { title: 'Eyewear', links: [L('Designer Frames', '/eyewear/designer-eyewear/'), L('Village Eyewear', '/eyewear/designer-eyewear/village-eyewear/'), L('Sunglasses', '/eyewear/designer-sunglasses/'), L('Kids Eyeglasses', '/eyewear/kids-eyeglasses/'), L('Same-Day Glasses', '/same-day-glasses/'), { ...L('Shop Our Collection', 'https://shop.villageeyecare.net/', true), more: true }] },
+      { title: 'Lenses', links: [L('Progressive Lenses', '/eyewear/eyeglasses-chicago/progressive-lenses/'), L('Digital Lenses', '/eyewear/eyeglasses-chicago/digital-lenses/'), L('Computer Lenses', '/eyewear/eyeglasses-chicago/computer-lenses/'), L('Blue Light Protection', '/eyewear/eyeglasses-chicago/blue-protect-lenses/'), L('High-Index Lenses', '/eyewear/eyeglasses-chicago/hi-index-lenses/'), { ...L('All Lenses', '/eyewear/eyeglasses-chicago/'), more: true }] },
+      { title: 'Contact Lenses', links: [L('Daily & Monthly Lenses', '/eyewear/contact-lenses-chicago/'), L('Specialty Contact Lenses', '/scleral-lenses/'), L('Contact Lens Fittings', '/eye-care/contact-lens-fittings/'), L('Order Contacts', 'https://villageeyecare.lensferry.com/login/', true)] },
     ],
   },
   {
-    label: 'Locations',
+    label: 'Our Locations',
     href: `${SITE}/locations/`,
-    children: [
-      { label: 'University Village', href: `${SITE}/locations/university-village-optometrist/` },
-      { label: 'South Loop', href: `${SITE}/locations/south-loop-optometrist/` },
-      { label: 'Hyde Park', href: `${SITE}/locations/hyde-park-optometrist/` },
-      { label: 'Wicker Park', href: `${SITE}/locations/wicker-park-optometrist/` },
-      { label: 'Edgewater', href: `${SITE}/locations/edgewater-optometrist/` },
-    ],
+    card: { title: 'Our Locations', image: '/images/locations/university-village.webp', pos: '50% 30%' },
+    places: true,
   },
   {
-    label: 'Patient Tools',
+    label: 'Patient Resources',
     href: `${SITE}/patient-tools/`,
-    children: [
-      { label: 'Patient Registration', href: links.registration, external: true },
-      { label: 'Make An Appointment', href: links.appointment, external: true },
-      { label: 'Privacy Policy', href: `${SITE}/privacy-policy` },
-      { label: 'Referral', href: `${SITE}/referral/` },
+    card: { title: 'Patient Resources', image: '/images/features/doctors-at-work.webp', pos: '50% 40%' },
+    groups: [
+      { title: 'Appointments & Forms', links: [L('Make an Appointment', links.appointment, true), L('Patient Registration', links.registration, true)] },
+      { title: 'Referrals', links: [L('Refer a Patient', '/referral/')] },
+      { title: 'Insurance & Billing', links: [L('Insurance & Vision Plans', '/resources/vision-insurance/'), { label: `Billing: ${contact.billing}`, href: contact.billingHref }] },
+      { title: 'Patient Support', links: [L('FAQs', '/resources/faqs/'), L('Contact Us', '/contact-us/'), L('Privacy Policy', '/privacy-policy'), L('HIPAA Agreement', '/resources/2026-hipaa-agreement')] },
     ],
   },
 ];
@@ -241,25 +124,36 @@ export const stats = [
 ];
 
 /* ---------- Welcome / About ---------- */
+/* wording from the client's homepage document (Website Homepage changes, Dec 2026) */
 export const about = {
   title: ['Welcome', 'to Village Eyecare'],
+  eyebrow: 'Our commitment to your vision',
+  subtitle: 'Personalized, Advanced Eye Care for Every Stage of Life',
   paragraphs: [
-    'Village Eyecare is an established optometry practice providing comprehensive eye care in Chicago for over 50 years. Our goal is to provide our patients with the highest quality eye care in an inviting, pleasant and professional environment. We strive to offer the finest in optometry services, while giving you the personal attention you deserve from a qualified, caring eye doctor.',
-    'We understand how important it is to stay current with the latest in eye care advances, which is why we are proactive with continuing education. Whether it is technology or the latest in designer eyewear fashion, we believe our patients deserve the best. We stay abreast of the latest changes in treatments and products, offering you the highest quality service available in the area.',
+    'Village Eyecare is a physician-led optometry practice proudly serving Chicago for over 50 years. As co-owners and practicing optometrists, we are deeply committed to providing exceptional, personalized eye care in a warm, professional environment.',
+    'We combine advanced technology, ongoing clinical education, and a curated selection of designer eyewear to deliver comprehensive care—from routine eye exams to specialty treatments—for you and your family. Our goal is simple: to protect and enhance your vision with the highest quality care and personal attention you deserve.',
   ],
-  safety: 'How We Are Keeping You & Our Employees Safe.',
+  values: [
+    { icon: 'eye', label: 'Comprehensive Eye Care' },
+    { icon: 'microscope', label: 'Advanced Technology' },
+    { icon: 'glasses', label: 'Curated Eyewear' },
+    { icon: 'family', label: 'Care for the Whole Family' },
+    { icon: 'heart', label: 'A Patient-First Approach' },
+  ],
   image: '/images/hero/optical-shop.webp',
   imageAlt: 'A smiling Village Eyecare optometrist in front of shelves of designer eyeglass frames',
   imageSmall: '/images/about/dr-sood-dr-sarai-2026.webp',
   imageSmallAlt: 'Dr Sarai & Dr Sood Chicago Eye Doctors',
 };
 
-/* ---------- Why choose us (all nine differentiators, verbatim) ---------- */
+/* ---------- Why choose us (all nine differentiators, verbatim).
+   card / short: the card title and short line from the client's homepage document ---------- */
 const W = SITE;
 export const differentiators = [
   {
     id: 'keratoconus',
     title: 'Keratoconus',
+    card: 'Keratoconus Care', short: 'Specialized treatment for irregular corneas',
     text: 'At Village Eyecare, we have been treating patients with keratoconus and irregular corneas for over 20 years and now have one of the largest keratoconus clinics in Illinois.',
     image: '/images/features/keratoconus-exam.webp',
     href: `${W}/eye-care/keratoconus/`,
@@ -268,6 +162,7 @@ export const differentiators = [
   {
     id: 'ortho',
     title: 'Orthokeratology',
+    short: 'FDA-approved, non-surgical myopia control',
     text: 'Orthokeratology, also known as Ortho-K, is an FDA-approved, non-surgical treatment in which custom-designed corneal molds (similar to contact lenses) are used to gently reshape the cornea of the eye.',
     image: '/images/features/orthokeratology.webp',
     href: `${W}/orthokeratology/`,
@@ -276,6 +171,7 @@ export const differentiators = [
   {
     id: 'dry-eye',
     title: 'Dry Eye',
+    card: 'Dry Eye Treatment', short: 'Advanced, personalized relief for lasting comfort',
     text: 'Village Eyecare is equipped with the latest in diagnostic equipment that aids in the determining the cause of the dryness which allows for a more effective treatment plan.',
     image: '/images/features/dry-eye.webp',
     href: `${W}/eye-care/dry-eye-treatment/`,
@@ -284,6 +180,7 @@ export const differentiators = [
   {
     id: 'testing',
     title: 'Advanced Testing',
+    short: 'State-of-the-art imaging for early, accurate diagnosis',
     text: 'With the latest diagnostic equipment, we can detect eye problems sooner, resulting in more effective treatment.',
     image: '/images/features/advanced-testing-room.webp',
     href: `${W}/eye-care/eye-tech/`,
@@ -292,6 +189,7 @@ export const differentiators = [
   {
     id: 'eyewear',
     title: 'Designer Eyewear',
+    short: 'Curated, distinctive frames from around the world',
     text: 'Find the right eyewear for your face and lifestyle, with our wide variety of unique frames from around the world.',
     image: '/images/features/designer-sunglasses.webp',
     href: `${W}/eyewear/designer-eyewear/`,
@@ -300,6 +198,7 @@ export const differentiators = [
   {
     id: 'lenses',
     title: 'Premium Lenses',
+    short: 'Quality materials and coatings for clarity and comfort',
     text: 'High quality lens materials, designs and coatings ensure maximum clarity and comfort.',
     image: '/images/features/premium-lens.webp',
     href: `${W}/eyewear/eyeglasses-chicago/`,
@@ -377,11 +276,20 @@ const WEEKDAY_HOURS = [
 ];
 
 export const locations = [
-  { name: 'University Village', photo: { src: '/images/locations/university-village.webp', pos: '50% 0%' }, title: 'Eyecare - University Village', street: '1116 W. Taylor St.', city: 'Chicago, IL 60607', phone: '(312) 829-6173', tel: 'tel:3128296173', href: `${SITE}/locations/#universityvillage`, hours: WEEKDAY_HOURS },
-  { name: 'South Loop', photo: { src: 'https://villageeyecare.net/wp-content/uploads/2015/03/VillageEyecare-SouthLoop.jpg', pos: '50% 24%' }, title: 'Village Eyecare - South Loop', street: '1243 S. Wabash Ave.', city: 'Chicago, IL 60605', phone: '(312) 663-4250', tel: 'tel:3126634250', href: `${SITE}/locations/#southloop`, hours: WEEKDAY_HOURS },
-  { name: 'Hyde Park', photo: { src: '/images/locations/hyde-park.webp', pos: '50% 8%' }, title: 'Village Eyecare - Hyde Park', street: '1613 E 55th St.', city: 'Chicago, IL 60615', phone: '(773) 363-0202', tel: 'tel:7733630202', href: `${SITE}/locations/#hydepark`, hours: WEEKDAY_HOURS },
-  { name: 'Wicker Park', photo: { src: '/images/locations/wicker-park.webp', pos: '50% 20%' }, title: 'Village Eyecare - Wicker Park', street: '1903 W. Division St.', city: 'Chicago, IL 60622', phone: '(773) 697-7370', tel: 'tel:7736977370', href: `${SITE}/locations/#wickerpark`, hours: WEEKDAY_HOURS },
-  { name: 'Edgewater', photo: { src: '/images/locations/edgewater.webp', pos: '50% 72%' }, title: 'Village Eyecare - Edgewater', street: '6200 N. Clark St.', city: 'Chicago, IL 60660', phone: '(773) 743-1221', tel: 'tel:7737431221', href: `${SITE}/locations/#edgewater`, hours: WEEKDAY_HOURS },
+  { name: 'University Village', page: `${SITE}/locations/university-village-optometrist/`, photo: { src: '/images/locations/university-village.webp', pos: '50% 0%' }, title: 'Eyecare - University Village', street: '1116 W. Taylor St.', city: 'Chicago, IL 60607', phone: '(312) 829-6173', tel: 'tel:3128296173', href: `${SITE}/locations/#universityvillage`, hours: WEEKDAY_HOURS },
+  { name: 'South Loop', page: `${SITE}/locations/south-loop-optometrist/`, photo: { src: 'https://villageeyecare.net/wp-content/uploads/2015/03/VillageEyecare-SouthLoop.jpg', pos: '50% 24%' }, title: 'Village Eyecare - South Loop', street: '1243 S. Wabash Ave.', city: 'Chicago, IL 60605', phone: '(312) 663-4250', tel: 'tel:3126634250', href: `${SITE}/locations/#southloop`, hours: WEEKDAY_HOURS },
+  { name: 'Hyde Park', page: `${SITE}/locations/hyde-park-optometrist/`, photo: { src: '/images/locations/hyde-park.webp', pos: '50% 0%' }, title: 'Village Eyecare - Hyde Park', street: '1613 E 55th St.', city: 'Chicago, IL 60615', phone: '(773) 363-0202', tel: 'tel:7733630202', href: `${SITE}/locations/#hydepark`, hours: WEEKDAY_HOURS },
+  { name: 'Wicker Park', page: `${SITE}/locations/wicker-park-optometrist/`, photo: { src: '/images/locations/wicker-park.webp', pos: '50% 0%' }, title: 'Village Eyecare - Wicker Park', street: '1903 W. Division St.', city: 'Chicago, IL 60622', phone: '(773) 697-7370', tel: 'tel:7736977370', href: `${SITE}/locations/#wickerpark`, hours: WEEKDAY_HOURS },
+  { name: 'Edgewater', page: `${SITE}/locations/edgewater-optometrist/`, photo: { src: '/images/locations/edgewater.webp', pos: '50% 0%' }, title: 'Village Eyecare - Edgewater', street: '6200 N. Clark St.', city: 'Chicago, IL 60660', phone: '(773) 743-1221', tel: 'tel:7737431221', href: `${SITE}/locations/#edgewater`, hours: WEEKDAY_HOURS },
+];
+
+/* Info bar under the hero: fixed numbers, each one stated on the live site
+   (50 years and 20 years in its own text, five open offices, seven doctors listed) */
+export const heroStats = [
+  { value: '50+', label: 'Years serving Chicago' },
+  { value: '5', label: 'Chicago locations' },
+  { value: '7', label: 'Experienced optometrists' },
+  { value: '20+', label: 'Years of keratoconus care' },
 ];
 
 export const comingSoon = { name: 'Elmhurst', status: 'Coming Soon', text: 'A new Village Eyecare location in Elmhurst!' };
@@ -430,39 +338,47 @@ export const banners = [
 ];
 
 /* ---------- Sliding hero: all seven live homepage banners, same wording ----------
-   lines: the title, one entry per line (the last one is orange).
+   lines: the title, one entry per line (the last one, or the last `accent` ones, orange).
    scene: public/images/hero/scene-*.webp; pos: which part stays in view. */
 const bannerLink = (title) => banners.find((b) => b.title === title);
 export const heroSlides = [
   {
-    lines: ['Your Vision,', 'Our Priority'],
-    text: 'We offer Comprehensive Eye Exams, Designer Eyewear & Contact Lenses',
+    /* wording from the client's homepage document; the live banner line stays above it */
+    eyebrow: 'Your Vision, Our Priority',
+    lines: ['Eye Care for', 'Every Stage', 'of Life.'],
+    accent: 2,
+    text: 'Medical eye care, advanced technology and designer eyewear—trusted in Chicago for over 50 years.',
     scene: 'vision', w: 1900, h: 1193, pos: '20% 50%',
     alt: 'A Village Eyecare optometrist examining a patient’s eyes with a slit lamp',
   },
   {
     ...bannerLink('Love Your Look, Enhance Your Vision'),
     lines: ['Love Your Look,', 'Enhance', 'Your Vision'],
+    text: 'Unique designer frames from around the world, chosen for your face and lifestyle.',
     scene: 'look', w: 1900, h: 1378, pos: '92% 100%', alt: 'Woman wearing designer eyeglasses',
   },
   {
     ...bannerLink('Specialized Contact Lenses'),
     lines: ['Specialized', 'Contact Lenses'],
+    text: 'Scleral and specialty lenses for keratoconus, irregular corneas and hard-to-fit eyes.',
     scene: 'contact', w: 1900, h: 1378, pos: '100% 40%', alt: 'Man putting in a contact lens',
   },
   {
     ...bannerLink('Urgent Eyecare'),
     lines: ['Urgent', 'Eyecare'],
+    text: 'Eye pain, an injury or a sudden change in vision? Call us right away.',
     scene: 'urgent', w: 1900, h: 1267, pos: '24% 50%', alt: 'Optometrist checking a patient’s eyes in the exam room',
   },
   {
     ...bannerLink('Same-Day Eyeglasses'),
     lines: ['Same-Day', 'Eyeglasses'],
+    text: 'Our on-site lab makes your glasses faster—exactly to your doctor’s prescription.',
     scene: 'same-day', w: 1900, h: 1378, pos: '92% 100%', alt: 'Man and woman wearing eyeglasses',
   },
   {
     ...bannerLink('Most Major Insurances Accepted'),
     lines: ['Most Major', 'Insurances', 'Accepted'],
+    text: 'Quality eye care made easy—we help you get the most from your plan.',
     logos: { ...bannerLink('Most Major Insurances Accepted').logos, src: '/images/hero/slide-insurance-logos.webp' },
     scene: 'insurance', w: 1900, h: 1378, pos: '94% 60%', alt: 'Eye chart seen through a pair of eyeglasses',
   },
@@ -474,16 +390,18 @@ export const heroSlides = [
 ];
 
 /* ---------- Footer ---------- */
+/* Quick links, as in the client's footer design */
 export const footerLinks = [
-  { label: 'Our Doctors', href: `${SITE}/our-doctors` },
-  { label: 'Insurance', href: `${SITE}/resources/vision-insurance/` },
-  { label: 'Products', href: `${SITE}/eyewear` },
-  { label: 'Services', href: `${SITE}/eye-care` },
-  { label: 'Reviews', href: `${SITE}/testimonials` },
-  { label: 'FAQs', href: `${SITE}/faqs` },
-  { label: 'Eye Conditions', href: `${SITE}/patient-education` },
-  { label: 'Contact Us', href: `${SITE}/contact-us` },
+  { label: 'Our Doctors', href: `${SITE}/about-us/our-doctors/` },
+  { label: 'Patient Forms', href: links.registration, external: true },
+  { label: 'Services', href: `${SITE}/eye-care/` },
+  { label: 'FAQs', href: `${SITE}/resources/faqs/` },
+  { label: 'Products', href: `${SITE}/eyewear/` },
   { label: 'Join Our Team', href: `${SITE}/jobs` },
+  { label: 'Insurance', href: `${SITE}/resources/vision-insurance/` },
+  { label: 'Order Contacts', href: links.orderContacts, external: true },
+  { label: 'Eye Conditions', href: `${SITE}/patient-education/` },
+  { label: 'Refer a Patient', href: links.referral },
 ];
 
 export const legalLinks = [
@@ -508,6 +426,7 @@ export const social = [
 ];
 
 export const footer = {
+  about: 'Comprehensive, personalized eye care for you and your family in Chicago for over 50 years.',
   tagline: 'LEARN, LIKE, FOLLOW, SHARE!',
   copyright: '© 2022 Village Eyecare. All Rights Reserved',
 };

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, MessageSquareText, Pause, Phone, Play } from 'lucide-react';
-import { contact, heroSlides as slides, links, locations } from '../data/content.js';
+import { contact, heroSlides as slides, heroStats, links, locations } from '../data/content.js';
 
 /* The seven live homepage banners: a photo that fills the right side and fades into
    the page behind the text. The small line of the current slide is the timer: when
@@ -70,8 +70,9 @@ export default function HeroSlides() {
                   style={{ objectPosition: s.pos }}
                 />
                 <div className="hs__text">
-                  <Title className="hs__title">
-                    {s.lines.map((l, i) => <span key={l}><b style={{ '--i': i }}>{l}</b>{' '}</span>)}
+                  {s.eyebrow && <p className="hs__eyebrow">{s.eyebrow}</p>}
+                  <Title className={`hs__title${s.lines.length > 3 ? ' hs__title--long' : ''}`}>
+                    {s.lines.map((l, i) => <span key={l} className={i >= s.lines.length - (s.accent || 1) ? 'is-accent' : undefined}><b style={{ '--i': i }}>{l}</b>{' '}</span>)}
                   </Title>
                   {s.text && <p className="hs__lead">{s.text}</p>}
                   {s.logos && <img className="hs__logos" src={s.logos.src} alt={s.logos.alt} width={s.logos.w} height={s.logos.h} />}
@@ -113,6 +114,15 @@ export default function HeroSlides() {
           <button type="button" className="hs__arrow" onClick={prev} aria-label="Previous slide"><ChevronLeft size={22} aria-hidden="true" /></button>
           <button type="button" className="hs__arrow" onClick={next} aria-label="Next slide"><ChevronRight size={22} aria-hidden="true" /></button>
         </div>
+      </div>
+
+      {/* Info bar: the same on every slide, over the bottom edge of the hero */}
+      <div className="hs__stats-wrap">
+        <ul className="hs__stats" aria-label="Village Eyecare in numbers">
+          {heroStats.map((s) => (
+            <li key={s.label}><b>{s.value}</b><span>{s.label}</span></li>
+          ))}
+        </ul>
       </div>
     </section>
   );

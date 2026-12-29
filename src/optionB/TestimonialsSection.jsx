@@ -55,7 +55,7 @@ export default function TestimonialsSection() {
     <section className="section testimonials" aria-labelledby="testimonials-title">
       <div className="container">
         <div className="section-head section-head--split">
-          <h2 id="testimonials-title" className="reveal">Testimonials</h2>
+          <h2 id="testimonials-title" className="reveal">Patient Testimonials</h2>
           <div className="testimonials__side">
             <a className="testimonials__all reveal" style={{ '--d': '.16s' }} href={links.testimonials}>
               Read all testimonials <ArrowUpRight size={16} aria-hidden="true" />

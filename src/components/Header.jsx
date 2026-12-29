@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, CalendarCheck, ChevronDown, Menu, MessageSquareText, Phone, X, ArrowUpRight } from 'lucide-react';
-import { contact, links, mainNav } from '../data/content.js';
+import { ArrowRight, ArrowUpRight, CalendarCheck, ChevronDown, MapPin, Menu, MessageSquareText, Phone, X } from 'lucide-react';
+import { comingSoon, contact, links, locations, mainNav } from '../data/content.js';
 import './Header.css';
 
 const ext = (item) => (item.external ? { target: '_blank', rel: 'noopener' } : {});
@@ -13,45 +13,55 @@ function Logo({ className = '' }) {
   );
 }
 
-/* ---------- Desktop dropdown panels ---------- */
-function ProductsMega({ item }) {
-  const [eyeglasses, sunglasses, ophthalmic, contactLenses, kids, scleral, collection] = item.groups;
-  const Group = ({ g, cols = 1 }) => (
-    <div className="mega__group">
-      <a className="mega__title" href={g.href}>{g.label}</a>
-      {g.children.length > 0 && (
-        <ul className={cols === 2 ? 'mega__list mega__list--2' : 'mega__list'}>
-          {g.children.map((c) => (
-            <li key={c.label + c.href}><a href={c.href} {...ext(c)}>{c.label}</a></li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
+/* ---------- Desktop dropdown panel: photo card + grouped links ---------- */
+function MegaPanel({ item }) {
   return (
     <div className="mega">
-      <div className="mega__col mega__col--wide"><Group g={eyeglasses} cols={2} /></div>
-      <div className="mega__col"><Group g={sunglasses} /></div>
-      <div className="mega__col"><Group g={ophthalmic} /></div>
-      <div className="mega__col">
-        <Group g={contactLenses} />
-        <Group g={kids} />
-        <Group g={scleral} />
-        <a className="mega__title mega__title--ext" href={collection.href} target="_blank" rel="noopener">
-          {collection.label} <ArrowUpRight size={15} aria-hidden="true" />
+      <a className="mega__card" href={item.href}>
+        <img src={item.card.image} alt="" style={{ objectPosition: item.card.pos }} loading="lazy" decoding="async" />
+        <span className="mega__card-title">{item.card.title}<i aria-hidden="true"><ArrowUpRight size={16} /></i></span>
+      </a>
+      {item.places ? (
+        <ul className="mega__places">
+          {locations.map((l) => (
+            <li key={l.name}>
+              <a href={l.page} title={l.title}>
+                <MapPin size={18} aria-hidden="true" />
+                <span><strong>{l.name}</strong>{l.street}<em>{l.phone}</em></span>
+              </a>
+            </li>
+          ))}
+          <li className="mega__soon">
+            <span><MapPin size={18} aria-hidden="true" />
+              <span><strong>{comingSoon.name}</strong><b>{comingSoon.status}</b></span>
+            </span>
+          </li>
+        </ul>
+      ) : (
+        <div className={`mega__groups mega__groups--${item.groups.length}`}>
+          {item.groups.map((g) => (
+            <div key={g.title} className="mega__group">
+              <p className="mega__title">{g.title}</p>
+              <ul className="mega__list">
+                {g.links.map((c) => (
+                  <li key={c.label}>
+                    <a href={c.href} className={c.more ? 'is-more' : undefined} {...ext(c)}>
+                      {c.label}{c.more && <ArrowRight size={14} aria-hidden="true" />}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="mega__foot">
+        <span>Questions? Call or text <a href={links.phone}>{contact.phoneDisplay}</a></span>
+        <a className="mega__book" href={links.appointment} target="_blank" rel="noopener">
+          Make an Appointment <ArrowRight size={16} aria-hidden="true" />
         </a>
       </div>
     </div>
-  );
-}
-
-function Dropdown({ item }) {
-  return (
-    <ul className={`dropdown__list dropdown__list--cols-${item.columns || 1}`}>
-      {item.children.map((c) => (
-        <li key={c.label}><a href={c.href} {...ext(c)}>{c.label}</a></li>
-      ))}
-    </ul>
   );
 }
 
@@ -83,7 +93,7 @@ function DesktopNav() {
           return (
             <li
               key={item.label}
-              className={`main-nav__item${item.mega ? ' main-nav__item--mega' : ''}${isOpen ? ' is-open' : ''}`}
+              className={`main-nav__item${isOpen ? ' is-open' : ''}`}
               onMouseEnter={() => openNow(i)}
               onMouseLeave={closeSoon}
               onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen((o) => (o === i ? null : o)); }}
@@ -100,8 +110,8 @@ function DesktopNav() {
               >
                 <ChevronDown size={14} strokeWidth={2.5} aria-hidden="true" />
               </button>
-              <div id={id} className={`dropdown${item.mega ? ' dropdown--mega' : ''}`} hidden={!isOpen}>
-                {item.mega ? <ProductsMega item={item} /> : <Dropdown item={item} />}
+              <div id={id} className="dropdown" hidden={!isOpen}>
+                <MegaPanel item={item} />
               </div>
             </li>
           );
@@ -166,25 +176,20 @@ function MobileNav({ open, onClose }) {
                     </button>
                   </div>
                   <div className="m-nav__sub" hidden={!isOpen}>
-                    {item.mega ? (
+                    {item.places ? (
+                      <ul>
+                        {locations.map((l) => <li key={l.name}><a href={l.page}>{l.name}</a></li>)}
+                        <li><span className="m-nav__soon">{comingSoon.name} <b>{comingSoon.status}</b></span></li>
+                      </ul>
+                    ) : (
                       item.groups.map((g) => (
-                        <div key={g.label} className="m-nav__group">
-                          <a href={g.href} className="m-nav__group-title">{g.label}</a>
-                          {g.children.length > 0 && (
-                            <ul>
-                              {g.children.map((c) => (
-                                <li key={c.label + c.href}><a href={c.href} {...ext(c)}>{c.label}</a></li>
-                              ))}
-                            </ul>
-                          )}
+                        <div key={g.title} className="m-nav__group">
+                          <p className="m-nav__group-title">{g.title}</p>
+                          <ul>
+                            {g.links.map((c) => <li key={c.label}><a href={c.href} {...ext(c)}>{c.label}</a></li>)}
+                          </ul>
                         </div>
                       ))
-                    ) : (
-                      <ul>
-                        {item.children.map((c) => (
-                          <li key={c.label}><a href={c.href} {...ext(c)}>{c.label}</a></li>
-                        ))}
-                      </ul>
                     )}
                   </div>
                 </li>
@@ -228,8 +233,13 @@ export default function Header() {
       <div className="container">
         <div className="header-inner">
           <Logo />
-          <DesktopNav />
-          <div className="header-actions">
+          <div className="header-top">
+            <p className="header-phone">
+              <a className="header-phone__num" href={links.phone}>{contact.phoneDisplay}</a>
+              <span className="call-text">
+                <a href={links.phone}><Phone size={16} aria-hidden="true" />Call</a> or <a href={links.sms}><MessageSquareText size={16} aria-hidden="true" />Text</a>
+              </span>
+            </p>
             <a className="btn btn--primary header-cta" href={links.appointment} target="_blank" rel="noopener">
               Make an Appointment<i aria-hidden="true"><ArrowRight size={18} /></i>
             </a>
@@ -247,6 +257,7 @@ export default function Header() {
               <Menu size={24} aria-hidden="true" />
             </button>
           </div>
+          <DesktopNav />
         </div>
       </div>
       <MobileNav open={menuOpen} onClose={close} />

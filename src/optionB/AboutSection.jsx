@@ -1,73 +1,69 @@
-import { useState } from 'react';
-import { ArrowRight, Glasses, HeartHandshake, ShieldCheck, Stethoscope } from 'lucide-react';
-import { about, differentiators, doctors, stats } from '../data/content.js';
-import TrustStats from './TrustStats.jsx';
+import { ArrowRight, Eye, Glasses, HeartHandshake, Microscope, Stethoscope, Users } from 'lucide-react';
+import { about, differentiators } from '../data/content.js';
 
 const ICONS = { stethoscope: Stethoscope, glasses: Glasses, 'heart-handshake': HeartHandshake };
-/* Large photos for "Why Choose Us?", by the id of the reason */
+const VALUE_ICONS = { eye: Eye, microscope: Microscope, glasses: Glasses, family: Users, heart: HeartHandshake };
 const reasons = differentiators.filter((d) => !d.featured);
-const PHOTOS = [
-  { src: about.image, alt: about.imageAlt, pos: '58% 30%' },
-  { src: '/images/about/why-lab.webp', alt: 'The lens-cutting machine in the Village Eyecare on-site lab', pos: '60% 50%' },
-  { src: '/images/about/why-community.webp', alt: 'A smiling patient behind an eye-testing instrument', pos: '50% 60%' },
-];
+/* Photo, title and short line for each card. Titles and short lines are the client document's wording. */
+const CARDS = {
+  doctors: { title: 'Our Doctors', line: 'Experienced, compassionate optometrists', src: '/images/about/team-2000.webp', alt: 'The Village Eyecare doctors together in the optical', pos: '50% 22%' },
+  lab: { title: 'On-Site Lab', line: 'Precision lenses, faster delivery', src: '/images/about/why-lab.webp', alt: 'The lens-cutting machine in the Village Eyecare on-site lab', pos: '62% 50%' },
+  community: { title: 'Our Community', line: 'Proudly serving Chicago for over 50 years', src: '/images/about/why-community.webp', alt: 'A smiling patient behind an eye-testing instrument', pos: '50% 55%' },
+};
 
 export default function AboutSection() {
-  const [active, setActive] = useState(0);
-  /* in photo order: Dr. Sood left, Dr. Sarai right */
-  const owners = doctors.filter((d) => d.role.startsWith('Owner')).sort((a) => (a.name.includes('Sood') ? -1 : 1));
   return (
     <section className="about" aria-labelledby="about-title">
-      {/* Poster: giant "Welcome" on the wall, the owners in front of it */}
-      <div className="about__poster">
-        <h2 id="about-title" className="about__title">
-          <span className="about__giant">{about.title[0]}</span>{' '}
-          <span className="about__name reveal">{about.title[1]}</span>
-        </h2>
-        <div className="about__people reveal">
-          <img
-            src="/images/about/owners-cutout-1700.webp"
-            srcSet="/images/about/owners-cutout-900.webp 900w, /images/about/owners-cutout-1700.webp 1700w"
-            sizes="(max-width: 999px) 100vw, 60vw"
-            alt={about.imageSmallAlt}
-            width="1700"
-            height="1457"
-            loading="lazy"
-            decoding="async"
-          />
-          {owners.map((d) => (
-            <a key={d.name} className="about__owner" href={d.href}><strong>{d.name}</strong><span>{d.role}</span></a>
-          ))}
-        </div>
-        <div className="about__copy">
-          {about.paragraphs.map((p, i) => <p key={p.slice(0, 20)} className="reveal" style={{ '--d': `${0.1 + i * 0.1}s` }}>{p}</p>)}
-          <p className="about__safety reveal" style={{ '--d': '.3s' }}><ShieldCheck size={22} aria-hidden="true" />{about.safety}</p>
+      {/* Welcome, laid out as in the client's homepage document: centred title,
+          the owners' photo on the left, text on the right, five values below. No motion. */}
+      <div className="welcome">
+        <div className="container">
+          <h2 id="about-title" className="welcome__title"><span><b>{about.title[0]}</b> {about.title[1]}</span></h2>
+          <div className="welcome__grid">
+            <figure className="welcome__photo">
+              <img src="/images/about/dr-sood-dr-sarai-2026.webp" alt={about.imageSmallAlt} width="900" height="900" loading="lazy" decoding="async" />
+            </figure>
+            <div className="welcome__copy">
+              <p className="welcome__eyebrow">{about.eyebrow}</p>
+              <h3 className="welcome__sub">{about.subtitle}</h3>
+              {about.paragraphs.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+            </div>
+          </div>
+          <ul className="values" aria-label="What we offer">
+            {about.values.map((v) => {
+              const Icon = VALUE_ICONS[v.icon];
+              return (
+                <li key={v.label} className="values__item">
+                  <Icon size={38} strokeWidth={1.5} aria-hidden="true" />
+                  {v.label}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
 
-      <div className="container"><TrustStats items={stats} /></div>
-
+      {/* Why Choose: centred title and tagline, then three photo cards, as in the client's document.
+          The six services it also lists sit in "Services & Eyewear" just below, so they are not repeated here. */}
       <div className="why">
-        <div className="why__photos reveal" aria-hidden="true">
-          {PHOTOS.map((p, n) => (
-            <img key={p.src} className={n === active ? 'is-active' : undefined} src={p.src} alt="" style={{ objectPosition: p.pos }} loading="lazy" decoding="async" />
-          ))}
-        </div>
-        <div className="why__copy">
-          <h3 className="why__title reveal">Why <strong>Choose Us?</strong></h3>
-          <ul className="why__list">
+        <div className="container">
+          <h2 className="welcome__title why__title"><span><b>Why Choose</b> Village Eyecare?</span></h2>
+          <p className="why__tag"><span>Expert care</span><span>Advanced technology</span><span>Personalized service</span></p>
+          <ul className="why__grid">
             {reasons.map((d, n) => {
               const Icon = ICONS[d.icon];
+              const card = CARDS[d.id];
               return (
-                <li key={d.id} className="why__item reveal" data-active={n === active} style={{ '--d': `${n * 0.08}s` }}>
-                  <a href={d.href} onMouseEnter={() => setActive(n)} onFocus={() => setActive(n)}>
-                    <img className="why__thumb" src={PHOTOS[n].src} alt={PHOTOS[n].alt} style={{ objectPosition: PHOTOS[n].pos }} loading="lazy" decoding="async" />
-                    <span className="why__icon"><Icon size={30} strokeWidth={1.6} aria-hidden="true" /></span>
-                    <span className="why__body">
-                      <h4>{d.title}</h4>
+                <li key={d.id} className="why__card">
+                  <a href={d.href}>
+                    <img src={card.src} alt={card.alt} style={{ objectPosition: card.pos }} width="900" height="1000" loading="lazy" decoding="async" />
+                    <span className="why__panel">
+                      <span className="why__icon"><Icon size={26} strokeWidth={1.6} aria-hidden="true" /></span>
+                      <h3>{card.title}</h3>
+                      <span className="why__line">{card.line}</span>
                       <span className="why__text">{d.text}</span>
+                      <span className="why__more">Learn more <ArrowRight size={17} aria-hidden="true" /></span>
                     </span>
-                    <ArrowRight className="why__arrow" size={24} aria-hidden="true" />
                   </a>
                 </li>
               );

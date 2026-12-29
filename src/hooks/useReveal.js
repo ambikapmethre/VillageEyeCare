@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 /** Adds `.is-visible` to every `.reveal` element as it scrolls into view. */
-export function useReveal(page) {
+export function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
@@ -21,5 +21,5 @@ export function useReveal(page) {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [page]); // a newly chosen design brings new elements
+  }, []);
 }

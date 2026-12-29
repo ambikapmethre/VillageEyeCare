@@ -12,14 +12,14 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "assets-src/location images", ROOT / "public/images/locations"
 JOBS = [  # source, output, crop (of 6000 x 4000)
-    ("Hyde Park", "university-village", (0, 0, 6000, 3260)),
-    ("Wicker Park", "hyde-park", (0, 740, 6000, 4000)),
-    ("University Village", "wicker-park", (0, 640, 6000, 3900)),
-    ("Edgewater", "edgewater", (500, 900, 4700, 3180)),
+    ("Hyde Park", "university-village", (0, 0, 6000, 4000)),
+    ("Wicker Park", "hyde-park", (250, 500, 5500, 4000)),
+    ("University Village", "wicker-park", (0, 500, 5100, 3900)),
+    ("Edgewater", "edgewater", (1000, 1520, 4400, 3787)),
 ]
 for src, name, box in JOBS:
     im = ImageOps.exif_transpose(Image.open(SRC / f"{src}.JPG")).convert("RGB").crop(box)
-    im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS)
+    im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
     o = OUT / f"{name}.webp"
     im.save(o, quality=80, method=6)
     print(o.name, im.size, o.stat().st_size // 1024, "KB")
